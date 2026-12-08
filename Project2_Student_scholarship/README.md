@@ -1,3 +1,5 @@
+# Student Scholarship Management
+
 🎓 Student Scholarship Management System
 
 A simple Python project that checks student scholarship eligibility based on Class 12 marks.
