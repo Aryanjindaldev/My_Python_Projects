@@ -271,7 +271,6 @@ elif access == 2:
 
     # for third ac coach
 
-
     # show available seats
 
     elif choose_coach == 4:
@@ -373,6 +372,35 @@ elif access == 3:
     print("2. Business class")
     print("3. Premium class")
     choose_class = int(input("Which class would you prefer: "))
+
+    seat_status_plane = {
+    1 : [0] * 36,
+    2 : [0] * 24,
+    3 : [0] * 24
+    }
+
+    def book_seat_plane():
+        no_of_seats = int(input("\nNo. of seats do you want: "))
+
+        choose_seats = []
+
+        for i in range(no_of_seats):
+            seat = int(input("Enter seat no.: "))
+
+            while seat_status_plane[choose_class][seat - 1]:
+                print("Seat Is Already Booked!")
+                seat = int(input("Enter another seat no.: "))
+
+            seat_status_plane[choose_class][seat - 1] = 1
+            choose_seats.append(seat) 
+
+        print("\nSeat Booked Successfully!")
+
+
+# For Economic Class
+
+# Show Available Seats
+
     if choose_class == 1:
         print("===== ECONOMIC CLASS =====")
         x = 1
@@ -385,19 +413,76 @@ elif access == 3:
                 print(f"{x :< 4}", end= "")
                 x += 1
             print()
+
+    # Call the book_seat_palne function
+
+        book_seat_plane()
+
+   # Show Updated Seats
+        x = 1
+        for i in range(6):
+            for j in range(3):
+                if seat_status_plane[choose_class][x - 1] == 1:
+                    print(f"{'B':<4}", end = "")
+                else:
+                    print(f"{x:<4}", end= "")
+                x += 1
+            print(2*" ", end= " ")
+            for j in range(3):
+                if seat_status_plane[choose_class][x - 1] == 1:
+                    print(f"{'B':<4}", end= "")
+                else:
+                    print(f"{x:<4}", end = "")
+                x += 1
+            print()
+
+
+
+# For Business Class
+
+# Show Available Seats
+
     elif choose_class == 2:
-            print("===== BUSINESS CLASS =====")
-            x = 1
-            for i in range(4):
-                for j in range(3):
-                    print(f"{x :< 4}", end = "")
-                    x += 1
-                print(2*" ", end= " ")
-                for j in range(3):
-                    print(f"{x :< 4}", end= "")
-                    x += 1
-                print()
-    else:
+        print("===== BUSINESS CLASS =====")
+        x = 1
+        for i in range(4):
+            for j in range(3):
+                print(f"{x :< 4}", end = "")
+                x += 1
+            print(2*" ", end= " ")
+            for j in range(3):
+                print(f"{x :< 4}", end= "")
+                x += 1
+            print()
+
+    # Call The Seat Booked Function
+
+        book_seat_plane()
+
+   # Show Updated Seats
+        x = 1
+        for i in range(4):
+            for j in range(3):
+                if seat_status_plane[choose_class][x - 1] == 1:
+                    print(f"{'B':<4}", end = "")
+                else:
+                    print(f"{x:<4}", end= "")
+                x += 1
+            print(2*" ", end= " ")
+            for j in range(3):
+                if seat_status_plane[choose_class][x - 1] == 1:
+                    print(f"{'B':<4}", end= "")
+                else:
+                    print(f"{x:<4}", end = "")
+                x += 1
+            print()
+
+
+# For Premium Class
+
+# Show Available Seats
+
+    elif choose_class == 3:
         print("===== PREMIUM CLASS =====")
         x = 1
         for i in range(4):
@@ -409,6 +494,33 @@ elif access == 3:
                 print(f"{x :< 4}", end= "")
                 x += 1
             print()
+
+    # Call The Seat Booked Function
+
+        book_seat_plane()
+
+   # Show Updated Seats
+
+        x = 1
+        for i in range(4):
+            for j in range(3):
+                if seat_status_plane[choose_class][x - 1] == 1:
+                    print(f"{'B':<4}", end = "")
+                else:
+                    print(f"{x:<4}", end= "")
+                x += 1
+            print(2*" ", end= " ")
+            for j in range(3):
+                if seat_status_plane[choose_class][x - 1] == 1:
+                    print(f"{'B':<4}", end= "")
+                else:
+                    print(f"{x:<4}", end = "")
+                x += 1
+            print()
+    else:
+        print("Invalid Choice")
+
+
 else:
     print("Invalid choice")
     
